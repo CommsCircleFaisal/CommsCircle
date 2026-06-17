@@ -29,7 +29,6 @@
       padding: 6vh 8vw;
       padding-top: max(6vh, env(safe-area-inset-top));
     }
-    /* White card behind the logo so the purple in the mark stays visible */
     .logo-card {
       background: #ffffff;
       padding: 16px 24px;
@@ -62,6 +61,18 @@
       display: flex; justify-content: center; align-items: center;
       min-height: 120px;
     }
+
+    /* Force the Telnyx widget out of its fixed corner and into the page flow */
+    telnyx-ai-agent {
+      position: static !important;
+      inset: auto !important;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      transform: none !important;
+      margin: 0 auto !important;
+    }
   </style>
 </head>
 <body>
@@ -71,7 +82,7 @@
     </div>
 
     <h1>AI Voice Agent</h1>
-    <p>An AI voice agent that can make and receive calls for your business.</p>
+    <p>An AI voice agent that can make and receive calls for any business.</p>
 
     <div class="widget-wrap">
       <telnyx-ai-agent
