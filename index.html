@@ -29,10 +29,11 @@
       padding: 6vh 8vw;
       padding-top: max(6vh, env(safe-area-inset-top));
     }
+    /* Smaller white border around the logo */
     .logo-card {
       background: #ffffff;
-      padding: 16px 24px;
-      border-radius: 18px;
+      padding: 8px 14px;
+      border-radius: 14px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.18);
       margin-bottom: 30px;
       display: inline-flex;
@@ -57,9 +58,9 @@
       line-height: 1.45;
     }
     .widget-wrap {
-      margin-top: 5vh;
+      margin-top: 7vh;
       display: flex; justify-content: center; align-items: center;
-      min-height: 120px;
+      min-height: 150px;
     }
   </style>
 </head>
@@ -81,7 +82,7 @@
 
   <script async src="https://unpkg.com/@telnyx/ai-agent-widget@next"></script>
 
-  <!-- Re-anchor the Telnyx widget from its fixed corner into the centered flow.
+  <!-- Re-anchor the Telnyx widget into the centered flow and enlarge the button.
        The widget renders inside an OPEN shadow root, so we inject a style into it. -->
   <script>
     (function () {
@@ -96,7 +97,8 @@
             s.id = 'cc-center-style';
             s.textContent =
               'main{position:static!important;inset:auto!important;pointer-events:auto!important;display:flex!important;justify-content:center!important;}' +
-              'main>div{position:static!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;pointer-events:auto!important;}';
+              'main>div{position:static!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;pointer-events:auto!important;}' +
+              'main button{transform:scale(1.8)!important;transform-origin:center!important;}';
             root.appendChild(s);
           }
           clearInterval(timer);
