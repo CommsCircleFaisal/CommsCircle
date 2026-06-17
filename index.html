@@ -61,18 +61,6 @@
       display: flex; justify-content: center; align-items: center;
       min-height: 120px;
     }
-
-    /* Force the Telnyx widget out of its fixed corner and into the page flow */
-    telnyx-ai-agent {
-      position: static !important;
-      inset: auto !important;
-      top: auto !important;
-      right: auto !important;
-      bottom: auto !important;
-      left: auto !important;
-      transform: none !important;
-      margin: 0 auto !important;
-    }
   </style>
 </head>
 <body>
@@ -92,5 +80,30 @@
   </div>
 
   <script async src="https://unpkg.com/@telnyx/ai-agent-widget@next"></script>
+
+  <!-- Re-anchor the Telnyx widget from its fixed corner into the centered flow.
+       The widget renders inside an OPEN shadow root, so we inject a style into it. -->
+  <script>
+    (function () {
+      var tries = 0;
+      var timer = setInterval(function () {
+        tries++;
+        var host = document.querySelector('telnyx-ai-agent');
+        if (host && host.shadowRoot) {
+          var root = host.shadowRoot;
+          if (!root.getElementById('cc-center-style')) {
+            var s = document.createElement('style');
+            s.id = 'cc-center-style';
+            s.textContent =
+              'main{position:static!important;inset:auto!important;pointer-events:auto!important;display:flex!important;justify-content:center!important;}' +
+              'main>div{position:static!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;pointer-events:auto!important;}';
+            root.appendChild(s);
+          }
+          clearInterval(timer);
+        }
+        if (tries > 60) clearInterval(timer); /* ~18s safety stop */
+      }, 300);
+    })();
+  </script>
 </body>
 </html>
