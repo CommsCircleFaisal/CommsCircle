@@ -29,13 +29,19 @@
       padding: 6vh 8vw;
       padding-top: max(6vh, env(safe-area-inset-top));
     }
-    /* Smaller white border around the logo */
+    /* Button first / in the middle */
+    .widget-wrap {
+      display: flex; justify-content: center; align-items: center;
+      min-height: 170px;
+      margin-bottom: 5vh;
+    }
+    /* Logo below the button */
     .logo-card {
       background: #ffffff;
       padding: 8px 14px;
       border-radius: 14px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.18);
-      margin-bottom: 30px;
+      margin-bottom: 22px;
       display: inline-flex;
     }
     .logo-card img {
@@ -44,45 +50,35 @@
       display: block;
       pointer-events: none;
     }
-    h1 {
-      font-size: clamp(24px, 4vw, 40px);
-      font-weight: 700;
-      margin: 0;
-    }
+    /* Text below the logo */
     p {
       font-size: clamp(15px, 2.2vw, 20px);
       font-weight: 400;
       color: var(--muted);
-      margin: 14px 0 0;
+      margin: 0;
       max-width: 30ch;
       line-height: 1.45;
-    }
-    .widget-wrap {
-      margin-top: 7vh;
-      display: flex; justify-content: center; align-items: center;
-      min-height: 150px;
     }
   </style>
 </head>
 <body>
   <div class="stage">
-    <div class="logo-card">
-      <img src="https://commscirclefaisal.github.io/CommsCircle/CommsCircleLogo.png" alt="Comms Circle" />
-    </div>
-
-    <h1>AI Voice Agent</h1>
-    <p>An AI voice agent that can make and receive calls for any business.</p>
-
     <div class="widget-wrap">
       <telnyx-ai-agent
         agent-id="assistant-088dc771-834c-451e-886e-173850331d9f"
         environment="production"></telnyx-ai-agent>
     </div>
+
+    <div class="logo-card">
+      <img src="https://commscirclefaisal.github.io/CommsCircle/CommsCircleLogo.png" alt="Comms Circle" />
+    </div>
+
+    <p>An AI voice agent that can make and receive calls for any business.</p>
   </div>
 
   <script async src="https://unpkg.com/@telnyx/ai-agent-widget@next"></script>
 
-  <!-- Re-anchor the Telnyx widget into the centered flow and enlarge the button.
+  <!-- Re-anchor the Telnyx widget into the centered flow and enlarge the idle button.
        The widget renders inside an OPEN shadow root, so we inject a style into it. -->
   <script>
     (function () {
@@ -98,7 +94,7 @@
             s.textContent =
               'main{position:static!important;inset:auto!important;pointer-events:auto!important;display:flex!important;justify-content:center!important;}' +
               'main>div{position:static!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;pointer-events:auto!important;}' +
-              'main button{transform:scale(1.8)!important;transform-origin:center!important;}';
+              'main>div>button{transform:scale(1.8)!important;transform-origin:center!important;}';
             root.appendChild(s);
           }
           clearInterval(timer);
